@@ -1,0 +1,33 @@
+# Prisma downloads its schema engine when it is installed: `prisma migrate diff` runs it.
+allowBuilds:
+  '@prisma/engines': true
+  prisma: true
+# Younger than pnpm's minimumReleaseAge (24 hours), until 2026-12-18 16:40 UTC: takibi-hono 0.16.2
+# and what it brings, oas-truth 0.21.1 (until 13:12) and schema-truth 0.19.3 (until 16:25).
+minimumReleaseAgeExclude:
+  - takibi-hono@0.16.2
+  - oas-truth@0.21.1
+  - schema-truth@0.19.3
+# SWR declares react as a peer dependency, and pnpm installs a missing peer by default.
+# React is not needed here: vite.config.ts hands SWR hono/jsx/dom in its place.
+packageExtensions:
+  swr:
+    peerDependenciesMeta:
+      react:
+        optional: true
+  use-sync-external-store:
+    peerDependenciesMeta:
+      react:
+        optional: true
+# Vite+ (vite-plus) runs dev, build and lint on its own Vite core; every other package that asks for
+# vite (hono-client-router's peer) gets the same core, so the plugins and the config share one Vite.
+overrides:
+  'vite@*': 'npm:@voidzero-dev/vite-plus-core@8.4.4000'
+peerDependencyRules:
+  allowedVersions:
+    # @hono/vite-dev-server still depends on @hono/node-server 1.x, whose peer is hono ^4.
+    # What it uses of it (getRequestListener) does not import hono.
+    '@hono/node-server>hono': '5'
+    # @formisch/honox 0.2.0 asks for hono >=4.5 <5. What it imports (useCallback, useLayoutEffect,
+    # useMemo and useReducer of hono/jsx, and its jsx runtime) is the same in Hono 5.
+    '@formisch/honox>hono': '5'

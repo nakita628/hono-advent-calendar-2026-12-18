@@ -1,0 +1,46 @@
+{
+  "name": "hono-advent-calendar-2026-12-18",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "pnpm generate:api && pnpm generate:db",
+    "generate:api": "takibi-hono",
+    "generate:db": "prisma generate && prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script -o migrations/0001_init.sql",
+    "db:reset": "rm -f data.db && prisma db execute --file migrations/0001_init.sql && prisma db execute --file prisma/seed.sql",
+    "dev": "vp dev --host",
+    "build": "vp build",
+    "preview": "vp preview",
+    "typecheck": "tsc --runExternalCode",
+    "lint": "vp lint",
+    "lint:tsp": "tsp compile . --no-emit --warn-as-error",
+    "fmt": "vp fmt",
+    "test": "vp test run",
+    "check": "pnpm typecheck && vp lint && pnpm lint:tsp && vp fmt --check && vp test run"
+  },
+  "dependencies": {
+    "@formisch/honox": "^0.2.0",
+    "@node-rs/argon2": "^2.2.2",
+    "effect": "^4.2.1",
+    "hono": "^5.0.3",
+    "hono-client-router": "^0.1.0",
+    "hono-hot-toast": "^0.1.1",
+    "inferql": "^0.0.2",
+    "swr": "^2.5.1",
+    "valibot": "^1.6.0"
+  },
+  "devDependencies": {
+    "@hono/vite-dev-server": "^0.26.1",
+    "@types/node": "^24.19.5",
+    "@typespec/compiler": "^1.19.0",
+    "@typespec/http": "^1.19.0",
+    "@typespec/openapi": "^1.19.0",
+    "hekireki": "^0.65.0",
+    "prisma": "7.10.1",
+    "takibi-hono": "^0.16.2",
+    "typescript": "7.1.1-rc",
+    "typespeclint": "^0.0.1",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
+    "vite-plus": "1.11.0"
+  },
+  "packageManager": "pnpm@11.7.0"
+}

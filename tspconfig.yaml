@@ -1,0 +1,5 @@
+# `tsp compile .` (pnpm lint:tsp) lints main.tsp with typespeclint. Which rules run, and how
+# severe they are, is in typespeclint.config.ts.
+linter:
+  extends:
+    - typespeclint/recommended

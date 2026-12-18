@@ -1,0 +1,58 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    // Stricter than `strict`:
+    // - noUncheckedIndexedAccess: `rows[0]` and `const [row] = rows` are `T | undefined`, so a
+    //   query that returns no row cannot be read as if it had one
+    // - exactOptionalPropertyTypes: `{ title?: string }` does not accept `{ title: undefined }`
+    // - noImplicitReturns / noFallthroughCasesInSwitch: every path returns, every case ends
+    // - noImplicitOverride: overriding a member says `override`
+    // - noUnusedParameters: a parameter that is not read starts with `_`
+    // - noUncheckedSideEffectImports: an import for what it does (`import 'hono'` of
+    //   src/global.d.ts) fails when the module is missing
+    // - allowUnreachableCode / allowUnusedLabels: unreachable code and unused labels are errors
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noUnusedParameters": true,
+    "noUncheckedSideEffectImports": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+    "jsx": "react-jsx",
+    "jsxImportSource": "hono/jsx/dom",
+    "types": ["vite-plus/client", "node"],
+    // `@/` is src/: imports across folders do not climb with `../` (vite.config.ts resolves it
+    // with resolve.tsconfigPaths). takibi-hono writes it for src/api (its pathAlias): the handlers
+    // import the schemas as `@/api/components`.
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  // inferql reads the tables from migrations/*.sql (TypeScript 7.1+, `tsc --runExternalCode`).
+  "contentMappers": [
+    {
+      "package": "inferql",
+      "extensions": [".sql"],
+      "options": { "dialect": "sqlite", "migrationsDir": "migrations" }
+    }
+  ],
+  "include": [
+    "src",
+    "lint",
+    "migrations",
+    "vite.config.ts",
+    "takibi-hono.config.ts",
+    "typespeclint.config.ts",
+    "prisma.config.ts"
+  ]
+}

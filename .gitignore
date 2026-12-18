@@ -1,0 +1,5 @@
+node_modules
+dist
+routes.gen.d.ts
+migrations
+data.db*

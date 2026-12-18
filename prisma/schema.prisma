@@ -1,0 +1,65 @@
+// 掲示板のデータベース定義です。
+// テーブルは migrations/*.sql（prisma migrate diff が書く）から作り、inferql が読み取ります。
+
+datasource db {
+  provider = "sqlite"
+}
+
+generator ER {
+  provider = "hekireki-er"
+  outputs  = ["er.svg"]
+}
+
+/// スレッドです。
+model Thread {
+  /// スレッド ID
+  id        Int         @id @default(autoincrement())
+  /// タイトル
+  title     String
+  /// 作成日時
+  createdAt DateTime    @default(now())
+  /// 最後に上がった日時。sage でないレスが付くと、その日時になります
+  bumpedAt  DateTime    @default(now())
+  tags      ThreadTag[]
+  comments  Comment[]
+}
+
+/// スレッドのタグです。スレッドごとの自由入力で、マスタではありません。
+model ThreadTag {
+  /// ID
+  id       Int    @id @default(autoincrement())
+  /// スレッド ID
+  threadId Int
+  /// タグ
+  label    String
+  thread   Thread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  /// 1 つのスレッドに、同じタグは 1 つだけです。
+  @@unique([threadId, label])
+}
+
+/// スレッドへの書き込み（レス）です。スレッドを立てたときの本文が 1 番です。
+model Comment {
+  /// レス ID
+  id            Int       @id @default(autoincrement())
+  /// スレッド ID
+  threadId      Int
+  /// レス番号。スレッドの中で、書き込まれた順に 1 から
+  number        Int
+  /// 名前。空なら「名無しさん」と表示します
+  name          String
+  /// 本文。削除すると空になります
+  body          String
+  /// sage。スレッドを上げずに書き込んだか
+  sage          Boolean   @default(false)
+  /// 削除キーのハッシュ。NULL なら削除できません
+  deleteKeyHash String?
+  /// 削除日時。削除されていなければ NULL
+  deletedAt     DateTime?
+  /// 書き込み日時
+  createdAt     DateTime  @default(now())
+  thread        Thread    @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  /// レス番号は、スレッドの中で 1 つずつです。
+  @@unique([threadId, number])
+}

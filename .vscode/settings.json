@@ -1,0 +1,13 @@
+{
+  // inferql types sql('...') from migrations/*.sql through a content mapper, new in TypeScript 7.1.
+  // VS Code's built-in TypeScript has none, and neither has the copy the TypeScript 7 extension
+  // ships (7.0.2): with either, every row reads `unknown`. `useTsgo` hands the editor to the
+  // TypeScript 7 extension (TypeScriptTeam.native-preview, in extensions.json) and `tsdk.path`
+  // points it at this project's 7.1. Trust the workspace, then click Allow when the extension asks
+  // to use that version (or run "TypeScript: Select TypeScript Version" → "Use Workspace Version").
+  "js/ts.experimental.useTsgo": true,
+  "js/ts.tsdk.path": "node_modules/typescript"
+  // The Oxc extension (oxc.oxc-vscode) needs no setting: with vite-plus installed it starts
+  // `vp lint --lsp`, which reads the `lint` block of vite.config.ts and runs inferql's plugin, so a
+  // query naming a table or column that does not exist is underlined while typing.
+}
